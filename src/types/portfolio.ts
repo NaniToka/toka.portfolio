@@ -90,3 +90,15 @@ export interface Win {
   proofUrl?: string;
   linkedinUrl?: string;
 }
+
+export interface OpenSourceContribution {
+  id: string;
+  repo: string;
+  number: number;
+  title: string;
+  status: 'merged' | 'open';
+  ecosystem: string;
+  url: string;
+  date: string;
+  summary: string;
+}

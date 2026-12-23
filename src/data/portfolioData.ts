@@ -1,4 +1,4 @@
-import { Project, SkillCategory, Certification, Achievement, ExperienceItem, Setback } from '../types/portfolio';
+import { Project, SkillCategory, Certification, Achievement, ExperienceItem, Setback, OpenSourceContribution } from '../types/portfolio';
 
 export const PERSONAL_INFO = {
   name: "Toka Nani",
@@ -481,5 +481,247 @@ export const WINS: Win[] = [
     ],
     proofUrl: "https://learn.microsoft.com/en-in/users/tokanani-0812/credentials/8191a9785202ddcb",
     linkedinUrl: "https://lnkd.in/p/d-AVqTBX"
+  }
+];
+
+export const OPEN_SOURCE_STATS = {
+  totalContributions: "1,936",
+  mergedPrs: 17,
+  openPrs: 15,
+  organizations: 10,
+  streakDays: 66
+};
+
+export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
+  {
+    id: "dapr-dotnet-1987",
+    repo: "dapr/dotnet-sdk",
+    number: 1987,
+    title: "fix(actors): retry actor stream deliveries on NotFound RpcException",
+    status: "merged",
+    ecosystem: "Dapr (.NET)",
+    url: "https://github.com/dapr/dotnet-sdk/pull/1987",
+    date: "Dec 2026",
+    summary: "Added retry handling for actor reminder/stream deliveries when transient NotFound RpcExceptions occur."
+  },
+  {
+    id: "dapr-agents-993",
+    repo: "dapr/dapr-agents",
+    number: 993,
+    title: "fix(observability): emit gen_ai.usage.cache_write.input_tokens for cache-write tokens",
+    status: "merged",
+    ecosystem: "Dapr Agents (Python)",
+    url: "https://github.com/dapr/dapr-agents/pull/993",
+    date: "Dec 2026",
+    summary: "Aligned OpenTelemetry GenAI semantic conventions by emitting cache-write input token usage attributes."
+  },
+  {
+    id: "wasmtime-15440",
+    repo: "bytecodealliance/wasmtime",
+    number: 15440,
+    title: "c-api: expose Config::memory_guaranteed_dense_image_size",
+    status: "merged",
+    ecosystem: "Wasmtime (Rust / C API)",
+    url: "https://github.com/bytecodealliance/wasmtime/pull/15440",
+    date: "Nov 2026",
+    summary: "Exposed memory_guaranteed_dense_image_size configuration through the Wasmtime C API."
+  },
+  {
+    id: "dapr-11217",
+    repo: "dapr/dapr",
+    number: 11217,
+    title: "fix(actors/router): return Unavailable on runtime shutdown instead of Canceled",
+    status: "merged",
+    ecosystem: "Dapr Runtime (Go)",
+    url: "https://github.com/dapr/dapr/pull/11217",
+    date: "Nov 2026",
+    summary: "Returned gRPC codes.Unavailable instead of Canceled during graceful runtime shutdown in the actor router."
+  },
+  {
+    id: "dapr-11216",
+    repo: "dapr/dapr",
+    number: 11216,
+    title: "fix(runtime): close active workflow streams with codes.Unavailable on lifecycle deactivation",
+    status: "merged",
+    ecosystem: "Dapr Runtime (Go)",
+    url: "https://github.com/dapr/dapr/pull/11216",
+    date: "Nov 2026",
+    summary: "Closed active workflow gRPC streams cleanly with codes.Unavailable during actor/workflow deactivation."
+  },
+  {
+    id: "zerocopy-3926",
+    repo: "google/zerocopy",
+    number: 3926,
+    title: "[pointer] Exploit PtrInner isize::MAX invariant in AsBytesCast::project",
+    status: "merged",
+    ecosystem: "Google Zerocopy (Rust)",
+    url: "https://github.com/google/zerocopy/pull/3926",
+    date: "Nov 2026",
+    summary: "Leveraged PtrInner's isize::MAX safety invariant inside AsBytesCast::project."
+  },
+  {
+    id: "wasmedge-5589",
+    repo: "WasmEdge/WasmEdge",
+    number: 5589,
+    title: "fix(loader): reject shared limits on table types with threads proposal",
+    status: "merged",
+    ecosystem: "WasmEdge (C++)",
+    url: "https://github.com/WasmEdge/WasmEdge/pull/5589",
+    date: "Nov 2026",
+    summary: "Enforced WebAssembly threads proposal validation by rejecting shared limits on table types in the loader."
+  },
+  {
+    id: "wasmedge-5539",
+    repo: "WasmEdge/WasmEdge",
+    number: 5539,
+    title: "fix(api): add reference type checks in ValueGetExternRef and ValueGetFuncRef",
+    status: "merged",
+    ecosystem: "WasmEdge (C++)",
+    url: "https://github.com/WasmEdge/WasmEdge/pull/5539",
+    date: "Nov 2026",
+    summary: "Added explicit reference type validation to ValueGetExternRef and ValueGetFuncRef C API calls."
+  },
+  {
+    id: "substrate-3865",
+    repo: "agent-substrate/substrate",
+    number: 3865,
+    title: "Export oidcjwt to pkg/ for out-of-tree sandbox drivers",
+    status: "merged",
+    ecosystem: "Substrate (Go)",
+    url: "https://github.com/agent-substrate/substrate/pull/3865",
+    date: "Nov 2026",
+    summary: "Promoted oidcjwt into public pkg/ so external sandbox drivers can reuse OIDC JWT verification."
+  },
+  {
+    id: "dapr-agents-956",
+    repo: "dapr/dapr-agents",
+    number: 956,
+    title: "fix(document): fix source offsets in split_documents for overlapping chunks and custom sizing",
+    status: "merged",
+    ecosystem: "Dapr Agents (Python)",
+    url: "https://github.com/dapr/dapr-agents/pull/956",
+    date: "Nov 2026",
+    summary: "Fixed document chunking offset calculations for overlapping windows and custom chunk sizes."
+  },
+  {
+    id: "dapr-agents-954",
+    repo: "dapr/dapr-agents",
+    number: 954,
+    title: "fix(packaging): enable dapr_agents imports outside repo root with drasi extra",
+    status: "merged",
+    ecosystem: "Dapr Agents (Python)",
+    url: "https://github.com/dapr/dapr-agents/pull/954",
+    date: "Nov 2026",
+    summary: "Fixed package metadata/exports so dapr_agents imports cleanly outside the source tree."
+  },
+  {
+    id: "mofa-1714",
+    repo: "mofa-org/mofa",
+    number: 1714,
+    title: "feat(hitl): add immutable auditing layer and cryptographic security seal",
+    status: "merged",
+    ecosystem: "MoFA (Rust)",
+    url: "https://github.com/mofa-org/mofa/pull/1714",
+    date: "Nov 2026",
+    summary: "Implemented an immutable human-in-the-loop audit trail with cryptographic security sealing."
+  },
+  {
+    id: "mofa-1712",
+    repo: "mofa-org/mofa",
+    number: 1712,
+    title: "feat(inference): add preemptive memory telemetry and proactive eviction for ModelPool",
+    status: "merged",
+    ecosystem: "MoFA (Rust)",
+    url: "https://github.com/mofa-org/mofa/pull/1712",
+    date: "Nov 2026",
+    summary: "Added memory telemetry hooks and proactive eviction policies for ModelPool inference."
+  },
+  {
+    id: "openvino-41494",
+    repo: "openvinotoolkit/openvino",
+    number: 41494,
+    title: "[PyTorch FE] Add support for fmax, fmin, signbit, lcm, nextafter, ldexp, tril_indices, triu_indices",
+    status: "open",
+    ecosystem: "OpenVINO (C++ / Python)",
+    url: "https://github.com/openvinotoolkit/openvino/pull/41494",
+    date: "Dec 2026",
+    summary: "Implemented 8 TorchScript and FX/torch.export translators in the PyTorch Frontend with CPU layer tests."
+  },
+  {
+    id: "openvino-41493",
+    repo: "openvinotoolkit/openvino",
+    number: 41493,
+    title: "fix(cpu): allow dynamic shapes in EmbeddingBag with per_sample_weights",
+    status: "open",
+    ecosystem: "OpenVINO (C++)",
+    url: "https://github.com/openvinotoolkit/openvino/pull/41493",
+    date: "Dec 2026",
+    summary: "Resolved dynamic-shape crash on CPU when compiling torch.export EmbeddingBag models with per_sample_weights."
+  },
+  {
+    id: "openvino-41490",
+    repo: "openvinotoolkit/openvino",
+    number: 41490,
+    title: "build(protobuf): force FetchContent Abseil and check macOS wheels for Homebrew links",
+    status: "open",
+    ecosystem: "OpenVINO (CMake / macOS)",
+    url: "https://github.com/openvinotoolkit/openvino/pull/41490",
+    date: "Dec 2026",
+    summary: "Fixed macOS arm64 wheel builds linking against Homebrew Abseil by forcing FetchContent dependencies."
+  },
+  {
+    id: "dapr-dotnet-1988",
+    repo: "dapr/dotnet-sdk",
+    number: 1988,
+    title: "fix(actors): reopen actor stream subscriptions when their stream ends",
+    status: "open",
+    ecosystem: "Dapr (.NET)",
+    url: "https://github.com/dapr/dotnet-sdk/pull/1988",
+    date: "Dec 2026",
+    summary: "Ensured actor reminder stream subscriptions automatically reopen when the underlying stream terminates."
+  },
+  {
+    id: "dapr-components-4861",
+    repo: "dapr/components-contrib",
+    number: 4861,
+    title: "fix(pubsub.rabbitmq): add escapeHeaders option for consumed AMQP headers",
+    status: "open",
+    ecosystem: "Dapr Components (Go)",
+    url: "https://github.com/dapr/components-contrib/pull/4861",
+    date: "Dec 2026",
+    summary: "Added an escapeHeaders metadata option for RabbitMQ pub/sub to preserve consumed AMQP header values."
+  },
+  {
+    id: "dapr-11361",
+    repo: "dapr/dapr",
+    number: 11361,
+    title: "fix(actors/scheduler): parse duration TTLs on reminder Get and List",
+    status: "open",
+    ecosystem: "Dapr Runtime (Go)",
+    url: "https://github.com/dapr/dapr/pull/11361",
+    date: "Dec 2026",
+    summary: "Fixed actor reminder Get and List endpoints to parse Go duration TTL strings properly."
+  },
+  {
+    id: "dapr-11349",
+    repo: "dapr/dapr",
+    number: 11349,
+    title: "fix(messaging): invoke telemetryFn on local gRPC proxy path",
+    status: "open",
+    ecosystem: "Dapr Runtime (Go)",
+    url: "https://github.com/dapr/dapr/pull/11349",
+    date: "Dec 2026",
+    summary: "Ensured telemetry hooks fire on the local gRPC service-invocation proxy path."
+  },
+  {
+    id: "dapr-agents-1016",
+    repo: "dapr/dapr-agents",
+    number: 1016,
+    title: "feat(agents): support caller-supplied conversation_id across DurableAgent runs",
+    status: "open",
+    ecosystem: "Dapr Agents (Python)",
+    url: "https://github.com/dapr/dapr-agents/pull/1016",
+    date: "Dec 2026",
+    summary: "Allowed callers to supply and persist a stable conversation_id across DurableAgent workflow runs."
   }
 ];

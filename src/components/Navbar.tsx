@@ -11,6 +11,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: 'Selected work', href: '#projects' },
+  { label: 'Open source', href: '#github' },
   { label: 'Profile', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Credentials', href: '#certifications' },
