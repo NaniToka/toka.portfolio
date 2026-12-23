@@ -486,8 +486,8 @@ export const WINS: Win[] = [
 
 export const OPEN_SOURCE_STATS = {
   totalContributions: "1,936",
-  mergedPrs: 17,
-  openPrs: 15,
+  mergedPrs: 18,
+  openPrs: 14,
   organizations: 10,
   streakDays: 66
 };
@@ -707,7 +707,7 @@ export const OPEN_SOURCE_CONTRIBUTIONS: OpenSourceContribution[] = [
     repo: "dapr/dapr",
     number: 11349,
     title: "fix(messaging): invoke telemetryFn on local gRPC proxy path",
-    status: "open",
+    status: "merged",
     ecosystem: "Dapr Runtime (Go)",
     url: "https://github.com/dapr/dapr/pull/11349",
     date: "Dec 2026",
