@@ -6,7 +6,7 @@ import { SectionHeading } from './SectionHeading';
 import { VIEWPORT_ONCE } from '../lib/animation';
 
 export const Setbacks: React.FC = () => (
-  <section id="setbacks" className="section section--tinted">
+  <section id="setbacks" className="section section--tinted !py-14 sm:!py-20">
     <div className="shell">
       <SectionHeading label="09 / Lessons" title="Progress includes the difficult chapters." subtitle="A transparent record of what did not go to plan, what it revealed, and the disciplined next steps that followed." />
       {SETBACKS.map((setback, index) => (

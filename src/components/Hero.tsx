@@ -9,10 +9,10 @@ interface HeroProps {
 }
 
 const stats = [
-  { value: '~74%', label: 'Prompt token reduction', detail: 'TokenFlow AI benchmark' },
-  { value: '02', label: 'Active cloud certifications', detail: 'AWS & Microsoft Azure' },
-  { value: '13+', label: 'Hackathons & competitions', detail: 'Building through competition' },
-  { value: String(PROJECTS.length).padStart(2, '0'), label: 'Selected engineering projects', detail: 'AI · Cloud · Data' },
+  { value: '~74%', label: 'Prompt token reduction', detail: 'TokenFlow AI benchmark', href: 'https://github.com/NaniToka/TokenFlow-AI#readme', external: true },
+  { value: '07+', label: 'Merged upstream OSS PRs', detail: 'Dapr · dapr-agents · OpenVINO', href: '#github', external: false },
+  { value: '02', label: 'Active cloud certifications', detail: 'AWS SAA & Microsoft Azure', href: '#certifications', external: false },
+  { value: String(PROJECTS.length).padStart(2, '0'), label: 'Selected engineering projects', detail: 'AI · Cloud · Distributed Systems', href: '#projects', external: false },
 ];
 
 export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
@@ -30,13 +30,26 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             </div>
             <p className="mt-8 text-xs font-bold uppercase tracking-[0.16em] text-[var(--muted)]">Toka Nani / Portfolio 2026</p>
             <h1 className="hero-title">
-              <span className="block">Intelligent systems.</span>
-              <span className="block"><em>Real-world impact.</em></span>
+              <span className="block">Distributed systems.</span>
+              <span className="block"><em>Built in the open.</em></span>
             </h1>
-            <p className="hero-copy lede">{PERSONAL_INFO.pitch}</p>
+            <p className="hero-copy lede">
+              I build LLM cost-optimization and ML fairness tooling on Google Cloud.{' '}
+              <a href="https://github.com/NaniToka/TokenFlow-AI#readme" target="_blank" rel="noopener noreferrer" className="underline decoration-[var(--accent)] underline-offset-4 transition-colors hover:text-[var(--accent)]">
+                TokenFlow AI reduces prompt tokens ~74%
+              </a>
+              . BiasGuard AI audits decision logs against UN SDG fairness metrics on Cloud Run + Vertex AI.
+            </p>
             <div className="hero-actions">
               <a href="#projects" className="button button--primary">Explore selected work <ArrowDown size={16} /></a>
               <button onClick={onOpenResume} className="button button--outline"><FileText size={16} /> View résumé</button>
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.68rem] font-semibold tracking-[0.06em] text-[var(--muted)]">
+              <span>AWS SAA Certified</span>
+              <span aria-hidden="true" className="opacity-45">•</span>
+              <a href="#github" className="transition-colors hover:text-[var(--accent)]">Dapr &amp; OpenVINO Contributor</a>
+              <span aria-hidden="true" className="opacity-45">•</span>
+              <span>Google Gemini Ambassador</span>
             </div>
             <div className="hero-socials">
               <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="text-link">GitHub <ArrowUpRight size={13} /></a>
@@ -51,10 +64,13 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           >
-            <picture>
-              <source srcSet="/toka-profile-editorial-v2.webp" type="image/webp" />
-              <img src="/toka-profile-editorial-v2.jpg" alt="Portrait of Toka Nani in a navy suit" width={512} height={640} loading="eager" className="portrait-image" />
-            </picture>
+            <div className="portrait-frame">
+              <picture>
+                <source srcSet="/toka-profile-editorial-v2.webp" type="image/webp" />
+                <img src="/toka-profile-editorial-v2.jpg" alt="Portrait of Toka Nani in a navy suit" width={512} height={640} loading="eager" className="portrait-image" />
+              </picture>
+              <div className="portrait-vignette" aria-hidden="true" />
+            </div>
             <figcaption className="portrait-caption">
               <span className="block text-[0.6rem] font-bold uppercase tracking-[0.18em] text-[#d8b18b]">Leadership · 2026</span>
               <span className="mt-2 block font-serif text-[1.65rem] font-medium leading-[1.05]">Google Gemini Student Ambassador</span>
@@ -65,11 +81,17 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
         <motion.div className="hero-proof" initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.35 }} aria-label="Career highlights">
           {stats.map(stat => (
-            <div key={stat.label} className="hero-stat">
+            <a
+              key={stat.label}
+              href={stat.href}
+              target={stat.external ? '_blank' : undefined}
+              rel={stat.external ? 'noopener noreferrer' : undefined}
+              className="hero-stat block transition-colors hover:bg-[var(--paper-elevated)]"
+            >
               <div className="hero-stat__value">{stat.value}</div>
               <div className="hero-stat__label">{stat.label}</div>
               <div className="hero-stat__detail">{stat.detail}</div>
-            </div>
+            </a>
           ))}
         </motion.div>
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, FileCode, Github, Linkedin, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, FileCode, Github, Linkedin, Minus, Plus } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { Project } from '../types/portfolio';
 import { SectionHeading } from './SectionHeading';
@@ -14,9 +14,15 @@ const tabs: { id: TabType; label: string }[] = [
   { id: 'architecture', label: 'Architecture' },
 ];
 
+const PIPELINES: Record<string, string[]> = {
+  'tokenflow-ai': ['Prompt History', 'Gemini Embeddings', 'Recency Decay', 'LLM (−74% tokens)'],
+  'biasguard-ai': ['Decision Logs', 'Cloud Run Worker', 'Parity & Odds', 'Gemini Audit (<30s)'],
+};
+
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => {
   const [activeTab, setActiveTab] = useState<TabType>('solution');
   const content = activeTab === 'problem' ? project.problem : activeTab === 'solution' ? project.solution : project.stackRationale;
+  const pipeline = PIPELINES[project.id];
 
   const handleKeyDown = (event: React.KeyboardEvent, tabId: TabType) => {
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
@@ -92,6 +98,23 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
               <p className="max-w-3xl font-serif text-[clamp(1.35rem,2.1vw,1.8rem)] leading-[1.35] text-[var(--ink-soft)]">{content || project.description}</p>
             </motion.div>
           </AnimatePresence>
+          {pipeline && (
+            <div className="mb-5 border-t border-[var(--line)] pt-5" aria-label={`${project.title} architecture pipeline`}>
+              <span className="block text-[0.58rem] font-bold uppercase tracking-[0.16em] text-[var(--accent)]">Architecture flow</span>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
+                {pipeline.map((step, stepIndex) => (
+                  <React.Fragment key={step}>
+                    <span className="rounded-[2px] border border-[var(--line)] bg-[var(--paper-subtle)] px-2.5 py-1 text-[0.68rem] font-semibold text-[var(--ink-soft)]">
+                      {step}
+                    </span>
+                    {stepIndex < pipeline.length - 1 && (
+                      <ArrowRight size={12} className="shrink-0 text-[var(--accent)] opacity-75" aria-hidden="true" />
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap gap-2 border-t border-[var(--line)] pt-5">
             {project.stack.map(technology => <span key={technology} className="tag">{technology}</span>)}
           </div>

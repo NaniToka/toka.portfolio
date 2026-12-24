@@ -27,7 +27,7 @@ export const GitHubActivity: React.FC = () => {
     <section id="github" className="section section--forest">
       <div className="shell">
         <SectionHeading
-          label="07 / Open source"
+          label="02 / Open source"
           title="Building in public, one PR at a time."
           subtitle="Upstream pull requests merged and in review across Dapr, OpenVINO, Wasmtime, Google Zerocopy, WasmEdge, and MoFA."
         />

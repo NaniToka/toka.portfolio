@@ -29,12 +29,12 @@ export const App: React.FC = () => {
       <main id="main-content">
         <ErrorBoundary name="Hero"><Hero onOpenResume={() => setIsResumeModalOpen(true)} /></ErrorBoundary>
         <ErrorBoundary name="Projects"><Projects /></ErrorBoundary>
-        <ErrorBoundary name="About"><About /></ErrorBoundary>
+        <ErrorBoundary name="GitHubActivity"><GitHubActivity /></ErrorBoundary>
         <ErrorBoundary name="Experience"><Experience /></ErrorBoundary>
+        <ErrorBoundary name="About"><About /></ErrorBoundary>
         <ErrorBoundary name="Skills"><Skills /></ErrorBoundary>
         <ErrorBoundary name="Certifications"><Certs /></ErrorBoundary>
         <ErrorBoundary name="Achievements"><Achievements /></ErrorBoundary>
-        <ErrorBoundary name="GitHubActivity"><GitHubActivity /></ErrorBoundary>
         <ErrorBoundary name="Wins"><Wins /></ErrorBoundary>
         <ErrorBoundary name="Setbacks"><Setbacks /></ErrorBoundary>
         <ErrorBoundary name="Contact"><Contact onOpenResume={() => setIsResumeModalOpen(true)} /></ErrorBoundary>
